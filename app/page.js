@@ -61,7 +61,7 @@ export default function Home() {
             </h2>
 
             <p className="text-gray-600 text-lg">
-              Brand teknologi modern dengan market yang terus berkembang.
+              Brand Teknologi Modern Dengan Market Yang Terus Berkembang.
             </p>
           </div>
 
@@ -70,10 +70,10 @@ export default function Home() {
             {[
               "Produk up to date",
               "Harga dan Bonus kompetitif",
-              "Kategori lengkap",
-              "Brand awareness kuat",
-              "Support marketing",
-              "Desain modern premium",
+              "Kategori Lengkap",
+              "Brand Awareness Kuat",
+              "Support Marketing",
+              "Desain Modern Premium",
             ].map((item, index) => (
               <div
                 key={index}
@@ -108,7 +108,7 @@ export default function Home() {
             {[
               "Computer Accessories",
               "Handphone Accessories",
-              "Audio",
+              "Audio Devices",
               "Office & Gaming Furniture",
             ].map((item, index) => (
               <div
@@ -135,7 +135,7 @@ export default function Home() {
             </h2>
 
             <p className="text-gray-300 text-lg leading-relaxed mb-8">
-              Kami membantu partner berkembang lebih cepat melalui support penjualan, promo, marketing dan informasi produk terbaru.
+              Kami membantu partner berkembang lebih cepat melalui support penjualan, promo, marketing, informasi produk terbaru, dan dukungan pelatihan Product Knowledge.
             </p>
 
             <div className="space-y-4">
