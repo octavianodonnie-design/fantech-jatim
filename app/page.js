@@ -10,16 +10,15 @@ export default function Home() {
 
           <div>
             <div className="inline-block bg-orange-500/20 text-orange-400 px-4 py-2 rounded-full mb-6">
-              Partner Reseller Fantech Jawa Timur
+              Principal Fantech Jawa Timur
             </div>
 
             <h1 className="text-5xl font-bold leading-tight mb-6">
-              Bangun Bisnis Teknologi Lebih Cepat Bersama Fantech
+              Bangun Bisnis Bersama Fantech
             </h1>
 
             <p className="text-gray-300 text-lg leading-relaxed mb-8">
-              Produk gaming, aksesoris komputer, smartlife,
-              aksesoris HP hingga office furniture dalam satu
+              Aksesoris komputer, aksesoris HP, Audio, serta Furniture untuk Office dan Gaming dalam satu
               ekosistem brand modern.
             </p>
 
@@ -28,7 +27,7 @@ export default function Home() {
                 href="#partner"
                 className="bg-orange-500 hover:bg-orange-600 px-8 py-4 rounded-2xl font-semibold text-center"
               >
-                Daftar Jadi Partner
+                Daftar Sekarang Jadi Partner
               </a>
 
               <a
@@ -70,7 +69,7 @@ export default function Home() {
 
             {[
               "Produk up to date",
-              "Harga kompetitif",
+              "Harga dan Bonus kompetitif",
               "Kategori lengkap",
               "Brand awareness kuat",
               "Support marketing",
@@ -107,12 +106,10 @@ export default function Home() {
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
 
             {[
-              "Gaming Gear",
               "Computer Accessories",
-              "Smartlife",
-              "Mobile Accessories",
-              "Office Furniture",
-              "Productivity Setup",
+              "Handphone Accessories",
+              "Audio",
+              "Office & Gaming Furniture",
             ].map((item, index) => (
               <div
                 key={index}
@@ -161,7 +158,7 @@ export default function Home() {
 
           <div className="bg-white/10 rounded-3xl p-10">
             <div className="text-orange-400 mb-3">
-              PIC Jawa Timur
+              PIC Fantech Jawa Timur dan Indonesia Timur
             </div>
 
             <h3 className="text-3xl font-bold mb-4">
@@ -229,7 +226,7 @@ export default function Home() {
               type="submit"
               className="w-full bg-orange-500 hover:bg-orange-600 text-white py-5 rounded-2xl font-semibold"
             >
-              Ajukan Menjadi Partner
+              Ajukan Menjadi Partner Sekarang
             </button>
 
           </form>
@@ -246,7 +243,7 @@ export default function Home() {
             </h3>
 
             <p className="text-sm mt-2">
-              Partner teknologi modern untuk reseller Jawa Timur.
+              Partner Teknologi Modern Reseller dan DIstributor di Jawa Timur.
             </p>
           </div>
 
