@@ -1,5 +1,47 @@
+'use client';
+
+import { useState } from "react";
+
 export default function Home() {
-  const whatsappLink = "https://wa.me/6285331008888";
+  const whatsappNumber = "6285331008888";
+  const whatsappLink = `https://wa.me/${whatsappNumber}`;
+
+  const [formData, setFormData] = useState({
+    namaToko: "",
+    namaPic: "",
+    email: "",
+    kota: "",
+    noWa: "",
+    level: "",
+    kategori: "",
+    linkToko: "",
+    estimasiPo: "",
+    catatan: "",
+  });
+
+  const handleChange = (e) => {
+    setFormData({ ...formData, [e.target.name]: e.target.value });
+  };
+
+  const handleSubmit = (e) => {
+    e.preventDefault();
+
+    const pesan = `Halo Kak Donnie (Fantech Jawa Timur), saya ingin mengajukan diri menjadi partner resmi Fantech:
+
+*Nama Toko / Perusahaan:* ${formData.namaToko}
+*Nama PIC / Pemilik:* ${formData.namaPic}
+*Email:* ${formData.email || "-"}
+*Kota / Kabupaten:* ${formData.kota}
+*No. WhatsApp:* ${formData.noWa}
+*Level Kemitraan:* ${formData.level}
+*Kategori Usaha:* ${formData.kategori}
+*Link Google Maps / Sosmed / Marketplace:* ${formData.linkToko || "-"}
+*Estimasi PO Awal:* ${formData.estimasiPo}
+*Catatan Tambahan:* ${formData.catatan || "-"}`;
+
+    const url = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(pesan)}`;
+    window.open(url, "_blank");
+  };
 
   return (
     <div className="min-h-screen bg-white text-gray-900">
@@ -10,16 +52,15 @@ export default function Home() {
 
           <div>
             <div className="inline-block bg-orange-500/20 text-orange-400 px-4 py-2 rounded-full mb-6">
-              Principal Fantech Jawa Timur
+              Partner Reseller Fantech Jawa Timur
             </div>
 
             <h1 className="text-5xl font-bold leading-tight mb-6">
-              Bangun Bisnis Bersama Fantech
+              Bangun Bisnis Teknologi Lebih Cepat Bersama Fantech
             </h1>
 
             <p className="text-gray-300 text-lg leading-relaxed mb-8">
-              Aksesoris komputer, aksesoris HP, Audio, serta Furniture untuk Office dan Gaming dalam satu
-              ekosistem brand modern.
+              Produk Aksesoris Komputer, Aksesoris Handphone, Audio, Office & Gaming Furniture.
             </p>
 
             <div className="flex flex-col sm:flex-row gap-4">
@@ -33,6 +74,7 @@ export default function Home() {
               <a
                 href={whatsappLink}
                 target="_blank"
+                rel="noopener noreferrer"
                 className="border border-white/20 hover:border-orange-500 px-8 py-4 rounded-2xl font-semibold text-center"
               >
                 Chat WhatsApp
@@ -68,8 +110,8 @@ export default function Home() {
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
 
             {[
-              "Produk up to date",
-              "Harga dan Bonus kompetitif",
+              "Produk Up to Date",
+              "Harga, Diskon, & Bonus kompetitif",
               "Kategori Lengkap",
               "Brand Awareness Kuat",
               "Support Marketing",
@@ -107,7 +149,7 @@ export default function Home() {
 
             {[
               "Computer Accessories",
-              "Handphone Accessories",
+              "Mobile Accessories",
               "Audio Devices",
               "Office & Gaming Furniture",
             ].map((item, index) => (
@@ -135,7 +177,7 @@ export default function Home() {
             </h2>
 
             <p className="text-gray-300 text-lg leading-relaxed mb-8">
-              Kami membantu partner berkembang lebih cepat melalui support penjualan, promo, marketing, informasi produk terbaru, dan dukungan pelatihan Product Knowledge.
+              Kami Berkomitmen Membantu Partner Berkembang Lebih Cepat Melalui Support Penjualan, Promo, Marketing, serta Informasi dan Pelatihan Produk.
             </p>
 
             <div className="space-y-4">
@@ -158,16 +200,17 @@ export default function Home() {
 
           <div className="bg-white/10 rounded-3xl p-10">
             <div className="text-orange-400 mb-3">
-              PIC Fantech Jawa Timur dan Indonesia Timur
+              PIC Jawa Timur dan Indonesia Timur
             </div>
 
             <h3 className="text-3xl font-bold mb-4">
-              Donnie — Fantech Jawa Timur
+              Donnie Fantech 
             </h3>
 
             <a
               href={whatsappLink}
               target="_blank"
+              rel="noopener noreferrer"
               className="inline-block mt-6 bg-orange-500 hover:bg-orange-600 px-8 py-4 rounded-2xl font-semibold"
             >
               Hubungi Sekarang
@@ -188,45 +231,134 @@ export default function Home() {
             <h2 className="text-4xl font-bold mb-4">
               Ajukan Menjadi Partner
             </h2>
+            <p className="text-gray-600 text-lg">
+              Lengkapi Data Singkat Di Bawah Untuk Proses Verifikasi Kemitraan Resmi Fantech.
+            </p>
           </div>
 
-          <form className="bg-white rounded-3xl shadow-xl p-10 space-y-6">
+          <form
+            onSubmit={handleSubmit}
+            className="bg-white rounded-3xl shadow-xl p-10 space-y-6"
+          >
 
             <input
               type="text"
-              placeholder="Nama Toko"
-              className="w-full border border-gray-200 rounded-2xl px-5 py-4"
+              name="namaToko"
+              required
+              value={formData.namaToko}
+              onChange={handleChange}
+              placeholder="Nama Toko / Perusahaan *"
+              className="w-full border border-gray-200 rounded-2xl px-5 py-4 focus:outline-none focus:border-orange-500"
             />
 
             <input
               type="text"
-              placeholder="Nama PIC"
-              className="w-full border border-gray-200 rounded-2xl px-5 py-4"
+              name="namaPic"
+              required
+              value={formData.namaPic}
+              onChange={handleChange}
+              placeholder="Nama Lengkap PIC / Pemilik *"
+              className="w-full border border-gray-200 rounded-2xl px-5 py-4 focus:outline-none focus:border-orange-500"
             />
 
             <input
-              type="text"
-              placeholder="Kota"
-              className="w-full border border-gray-200 rounded-2xl px-5 py-4"
+              type="email"
+              name="email"
+              required
+              value={formData.email}
+              onChange={handleChange}
+              placeholder="Alamat Email Aktif *"
+              className="w-full border border-gray-200 rounded-2xl px-5 py-4 focus:outline-none focus:border-orange-500"
             />
+
+            <div className="grid sm:grid-cols-2 gap-6">
+              <input
+                type="text"
+                name="kota"
+                required
+                value={formData.kota}
+                onChange={handleChange}
+                placeholder="Kota / Kabupaten *"
+                className="w-full border border-gray-200 rounded-2xl px-5 py-4 focus:outline-none focus:border-orange-500"
+              />
+
+              <input
+                type="tel"
+                name="noWa"
+                required
+                value={formData.noWa}
+                onChange={handleChange}
+                placeholder="Nomor WhatsApp Bisnis *"
+                className="w-full border border-gray-200 rounded-2xl px-5 py-4 focus:outline-none focus:border-orange-500"
+              />
+            </div>
+
+            <div className="grid sm:grid-cols-2 gap-6">
+              <select
+                name="level"
+                required
+                value={formData.level}
+                onChange={handleChange}
+                className="w-full border border-gray-200 rounded-2xl px-5 py-4 bg-white focus:outline-none focus:border-orange-500"
+              >
+                <option value="">Pilih Level Kemitraan *</option>
+                <option value="Reseller">Reseller (Retail / Online)</option>
+                <option value="Sub-Distributor / Grosir">Sub-Distributor / Grosir</option>
+                <option value="Distributor Area">Distributor Area</option>
+              </select>
+
+              <select
+                name="kategori"
+                required
+                value={formData.kategori}
+                onChange={handleChange}
+                className="w-full border border-gray-200 rounded-2xl px-5 py-4 bg-white focus:outline-none focus:border-orange-500"
+              >
+                <option value="">Pilih Kategori Usaha *</option>
+                <option value="Toko Retail Komputer / IT">Toko Retail Komputer / IT</option>
+                <option value="Toko HP & Aksesoris">Toko HP & Aksesoris</option>
+                <option value="System Integrator / B2B">System Integrator / B2B</option>
+                <option value="Online Shop / Marketplace">Online Shop / Marketplace</option>
+              </select>
+            </div>
 
             <input
               type="text"
-              placeholder="Nomor WhatsApp"
-              className="w-full border border-gray-200 rounded-2xl px-5 py-4"
+              name="linkToko"
+              value={formData.linkToko}
+              onChange={handleChange}
+              placeholder="Link Google Maps / Instagram / Marketplace Toko"
+              className="w-full border border-gray-200 rounded-2xl px-5 py-4 focus:outline-none focus:border-orange-500"
             />
+
+            <select
+              name="estimasiPo"
+              required
+              value={formData.estimasiPo}
+              onChange={handleChange}
+              className="w-full border border-gray-200 rounded-2xl px-5 py-4 bg-white focus:outline-none focus:border-orange-500"
+            >
+              <option value="">Estimasi Order Pertama (PO Awal) *</option>
+              <option value="< Rp2.000.000">&lt; Rp2.000.000</option>
+              <option value="Rp2.000.000 – Rp5.000.000">Rp2.000.000 – Rp5.000.000</option>
+              <option value="Rp5.000.000 – Rp15.000.000">Rp5.000.000 – Rp15.000.000</option>
+              <option value="> Rp15.000.000">&gt; Rp15.000.000</option>
+            </select>
 
             <textarea
-              rows="5"
-              placeholder="Catatan tambahan"
-              className="w-full border border-gray-200 rounded-2xl px-5 py-4"
+              rows="4"
+              name="catatan"
+              value={formData.catatan}
+              onChange={handleChange}
+              placeholder="Catatan tambahan (opsional: merek yang saat ini dijual, fokus produk, dll.)"
+              className="w-full border border-gray-200 rounded-2xl px-5 py-4 focus:outline-none focus:border-orange-500"
             ></textarea>
 
             <button
               type="submit"
-              className="w-full bg-orange-500 hover:bg-orange-600 text-white py-5 rounded-2xl font-semibold"
+              className="w-full bg-orange-500 hover:bg-orange-600 text-white py-5 rounded-2xl font-semibold transition"
             >
-              Ajukan Menjadi Partner Sekarang
+              Ajukan Menjadi Partner via WhatsApp
             </button>
 
           </form>
@@ -243,7 +375,7 @@ export default function Home() {
             </h3>
 
             <p className="text-sm mt-2">
-              Partner Teknologi Modern Reseller dan DIstributor di Jawa Timur.
+              Partner teknologi modern untuk reseller Jawa Timur.
             </p>
           </div>
 
