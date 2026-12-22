@@ -107,27 +107,25 @@ export default function Home() {
             </p>
           </div>
 
-          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
 
             {[
-              "Produk Up to Date",
-              "Harga, Diskon, & Bonus kompetitif",
-              "Kategori Lengkap",
-              "Brand Awareness Kuat",
-              "Support Marketing",
-              "Desain Modern Premium",
+              { img: "/benefit-1.jpg", alt: "Produk Up to Date" },
+              { img: "/benefit-2.jpg", alt: "Harga, Diskon, & Bonus Kompetitif" },
+              { img: "/benefit-3.jpg", alt: "Kategori Lengkap" },
+              { img: "/benefit-4.jpg", alt: "Brand Awareness Kuat" },
+              { img: "/benefit-5.jpg", alt: "Support Marketing" },
+              { img: "/benefit-6.jpg", alt: "Desain Modern Premium" },
             ].map((item, index) => (
               <div
                 key={index}
-                className="bg-gray-50 rounded-3xl p-8 border border-gray-100"
+                className="overflow-hidden rounded-3xl shadow-lg border border-gray-100 bg-black"
               >
-                <div className="text-orange-500 text-3xl font-bold mb-4">
-                  0{index + 1}
-                </div>
-
-                <h3 className="text-xl font-semibold">
-                  {item}
-                </h3>
+                <img
+                  src={item.img}
+                  alt={item.alt}
+                  className="w-full h-auto object-cover hover:scale-105 transition duration-300"
+                />
               </div>
             ))}
 
