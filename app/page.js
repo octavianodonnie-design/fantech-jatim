@@ -146,22 +146,46 @@ export default function Home() {
           <div className="grid md:grid-cols-2 gap-6">
 
             {[
-              { img: "/kategori-1.jpeg", alt: "Computer Accessories" },
-              { img: "/kategori-2.jpeg", alt: "Mobile Accessories" },
-              { img: "/kategori-3.jpeg", alt: "Audio Devices" },
-              { img: "/kategori-4.jpeg", alt: "Office & Gaming Furniture" },
+              {
+                img: "/workstation.jpeg",
+                alt: "Workstation",
+                link: "https://fantech.id/collections/workstation",
+              },
+              {
+                img: "/gaming.jpeg",
+                alt: "Gaming",
+                link: "https://fantech.id/collections/gaming",
+              },
+              {
+                img: "/smart-life.jpeg",
+                alt: "Smart Life",
+                link: "https://fantech.id/collections/smart-life",
+              },
+              {
+                img: "/finecoustic.jpeg",
+                alt: "Finecoustic",
+                link: "https://fantech.id/collections/finecoustic",
+              },
             ].map((item, index) => (
-              <div
+              <a
                 key={index}
-                className="overflow-hidden rounded-3xl shadow-lg border border-gray-100 bg-black"
+                href={item.link}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="group relative block overflow-hidden rounded-3xl shadow-lg border border-gray-100 bg-black cursor-pointer"
               >
                 <img
                   src={item.img}
                   alt={item.alt}
-                  className="w-full h-auto object-cover hover:scale-105 transition duration-300"
+                  className="w-full h-auto object-cover group-hover:scale-105 transition duration-300"
                 />
-              </div>
+                <span className="absolute bottom-4 right-4 bg-orange-500 text-white text-sm font-semibold px-4 py-2 rounded-full shadow-md group-hover:bg-orange-600 transition">
+                  Lihat Barang →
+                </span>
+              </a>
             ))}
+
+          </div>
 
           </div>
         </div>
