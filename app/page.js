@@ -110,12 +110,12 @@ export default function Home() {
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
 
             {[
-              { img: "/benefit-1.jpg", alt: "Produk Up to Date" },
-              { img: "/benefit-2.jpg", alt: "Harga, Diskon, & Bonus Kompetitif" },
-              { img: "/benefit-3.jpg", alt: "Kategori Lengkap" },
-              { img: "/benefit-4.jpg", alt: "Brand Awareness Kuat" },
-              { img: "/benefit-5.jpg", alt: "Support Marketing" },
-              { img: "/benefit-6.jpg", alt: "Desain Modern Premium" },
+              { img: "/benefit-1.jpeg", alt: "Produk Up to Date" },
+              { img: "/benefit-2.jpeg", alt: "Harga, Diskon, & Bonus Kompetitif" },
+              { img: "/benefit-3.jpeg", alt: "Kategori Lengkap" },
+              { img: "/benefit-4.jpeg", alt: "Brand Awareness Kuat" },
+              { img: "/benefit-5.jpeg", alt: "Support Marketing" },
+              { img: "/benefit-6.jpeg", alt: "Desain Modern Premium" },
             ].map((item, index) => (
               <div
                 key={index}
